@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --bg-dark: #0a0a0f;
+  --bg-darker: #050508;
+  --bg-panel: #1a1a2e;
+  --border-color: #2d2d44;
+  --text-primary: #e8e8f0;
+  --text-secondary: #a0a0b8;
+  --blood-red: #8b0000;
+  --blood-red-light: #b22222;
+  --gold: #ffd700;
+  --silver: #c0c0c0;
+  --green: #2d5016;
+  --vampire-purple: #4a0e4e;
+  --werewolf-brown: #3d2817;
+  --hunter-blue: #1a3a52;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Crimson Text', serif;
+  background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Buttons */
+.btn {
+  font-family: 'Cinzel', serif;
+  padding: 12px 24px;
+  border: 2px solid var(--border-color);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: var(--blood-red);
+  border-color: var(--blood-red-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 0, 0, 0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--blood-red);
+  border-color: var(--blood-red-light);
+}
+
+.btn-secondary {
+  background: var(--bg-panel);
+  border-color: var(--border-color);
+}
+
+/* Panels */
+.panel {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-color);
+  padding: 24px;
+  margin: 12px 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* Stats */
+.stat-bar {
+  background: var(--bg-darker);
+  height: 24px;
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-bar-fill.health {
+  background: linear-gradient(90deg, var(--blood-red) 0%, var(--blood-red-light) 100%);
+}
+
+.stat-bar-fill.energy {
+  background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 100%);
+}
+
+.stat-bar-fill.morale {
+  background: linear-gradient(90deg, var(--green) 0%, #4ade80 100%);
+}
+
+.stat-bar-fill.xp {
+  background: linear-gradient(90deg, var(--gold) 0%, #fbbf24 100%);
+}
+
+/* Text colors */
+.text-vampire { color: #a855f7; }
+.text-werewolf { color: #d97706; }
+.text-hunter { color: #3b82f6; }
+.text-blood { color: var(--blood-red-light); }
+.text-gold { color: var(--gold); }
+.text-silver { color: var(--silver); }
+
+/* Combat log */
+.combat-log {
+  background: var(--bg-darker);
+  border: 2px solid var(--border-color);
+  padding: 16px;
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.combat-log::-webkit-scrollbar {
+  width: 8px;
+}
+
+.combat-log::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+
+.combat-log::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.combat-log::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+.log-entry {
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+}
+
+.log-player { color: #3b82f6; }
+.log-enemy { color: #ef4444; }
+.log-damage { color: #f59e0b; }
+.log-heal { color: #10b981; }
+.log-buff { color: #8b5cf6; }
+.log-debuff { color: #ec4899; }
+.log-system { color: var(--text-secondary); }
